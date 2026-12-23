@@ -234,7 +234,7 @@ def leave(old):
     finally: sys.stdout.write('\x1b[?1006l\x1b[?1000l\x1b[?25h\x1b[?1049l');sys.stdout.flush()
 
 def live(seed):
-    fd=sys.stdin.fileno(); old=termios.tcgetattr(fd); tty.setcbreak(fd); enter(); pending=bytearray(); paused=False; quit_now=False; last=time.monotonic(); frame_count=0; second=last
+    fd=sys.stdin.fileno(); old=termios.tcgetattr(fd); tty.setcbreak(fd); enter(); pending=bytearray(); esc_since=None; paused=False; quit_now=False; last=time.monotonic(); frame_count=0; second=last
     try:
         while not quit_now:
             now=time.monotonic(); dt=min(now-last,.05); last=now
@@ -246,6 +246,9 @@ def live(seed):
                         parts=k[3:-1].split(b';'); x=int(parts[1]);y=int(parts[2]); sc.click(x,y)
                     except Exception: pass
                 elif k in (b'\x1b[A',b'\x1b[B',b'\x1b[C',b'\x1b[D'): pass
+            if pending!=b'\x1b': esc_since=None
+            elif esc_since is None: esc_since=now
+            elif now-esc_since>=ESC_WAIT: quit_now=True
             if quit_now: break
             if not paused: sc.frame(dt)
             cols,lines=shutil.get_terminal_size((80,24)); sc.width=cols; sc.height=lines
