@@ -234,6 +234,7 @@ def leave(old):
     finally: sys.stdout.write('\x1b[?1006l\x1b[?1000l\x1b[?25h\x1b[?1049l');sys.stdout.flush()
 
 def live(seed):
+    for sig in (signal.SIGTERM, signal.SIGHUP): signal.signal(sig, lambda n, _: sys.exit(128 + n))
     fd=sys.stdin.fileno(); old=termios.tcgetattr(fd); tty.setcbreak(fd); enter(); pending=bytearray(); esc_since=None; paused=False; quit_now=False; last=time.monotonic(); frame_count=0; second=last
     try:
         while not quit_now:
