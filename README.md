@@ -32,7 +32,6 @@ python3 -B liquidglass.py
 - Mouse click: start a ripple.
 - `Space`: pause or resume.
 - `Q`, `Esc`, or `Ctrl-C`: quit.
-- Arrow keys: reserved view controls.
 
 ## Options
 
