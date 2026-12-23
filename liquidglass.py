@@ -245,7 +245,6 @@ def live(seed):
                     try:
                         parts=k[3:-1].split(b';'); x=int(parts[1]);y=int(parts[2]); sc.click(x,y)
                     except Exception: pass
-                elif k in (b'\x1b[A',b'\x1b[B',b'\x1b[C',b'\x1b[D'): pass
             if pending!=b'\x1b': esc_since=None
             elif esc_since is None: esc_since=now
             elif now-esc_since>=ESC_WAIT: quit_now=True
@@ -255,7 +254,7 @@ def live(seed):
             if cols<40 or lines<16:
                 sys.stdout.write('\x1b[HMake the terminal at least 40x16.');sys.stdout.flush();time.sleep(1/30);continue
             art=render(sc,cols,lines-2)
-            text=[f'LIQUID GLASS · t {sc.t:6.2f}s · wobble {sc.wobble:.2f} · pull {sc.pull_amt:.2f} · {"PAUSED" if paused else "LIVE"}', 'Mouse move pulls · click ripples · arrows adjust view · Space pause · Q/Esc quit']
+            text=[f'LIQUID GLASS · t {sc.t:6.2f}s · wobble {sc.wobble:.2f} · pull {sc.pull_amt:.2f} · {"PAUSED" if paused else "LIVE"}', 'Mouse move pulls · click ripples · Space pause · Q/Esc quit']
             for y,row in enumerate(art):
                 bits=[]
                 for x in range(cols):
